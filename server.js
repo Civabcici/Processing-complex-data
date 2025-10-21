@@ -55,12 +55,12 @@ function requireAdmin(req, res, next) {
 // Вспомогательные функции для работы с пользователями
 function readUsers() {
   if (!fs.existsSync(DATA_FILE)) {
-    // Создаем тестовых пользователей если файла нет (без хэширования)
+    // Создаем тестовых пользователей если файла нет
     const defaultUsers = [
       {
         id: '1',
         login: 'admin',
-        password: 'admin123', // Пароль без хэширования
+        password: 'admin123', 
         name: 'Главный Администратор',
         photo: null,
         role: 'admin'
@@ -68,7 +68,7 @@ function readUsers() {
       {
         id: '2',
         login: 'ivanov',
-        password: 'user123', // Пароль без хэширования
+        password: 'user123',
         name: 'Иван Иванов',
         photo: null,
         role: 'user'
@@ -85,18 +85,16 @@ function writeUsers(users) {
   fs.writeFileSync(DATA_FILE, JSON.stringify(users, null, 2));
 }
 
-// ================== МАРШРУТЫ АУТЕНТИФИКАЦИИ ==================
-
-// Вход в систему (исправлено - сравнение обычных паролей)
+// МАРШРУТЫ АУТЕНТИФИКАЦИИ
+// Вход в систему
 app.post('/api/login', async (req, res) => {
   const { login, password } = req.body;
   const users = readUsers();
   const user = users.find(u => u.login === login);
 
-  if (!user || user.password !== password) { // Простое сравнение паролей
+  if (!user || user.password !== password) {
     return res.status(401).json({ message: 'Неверный логин или пароль' });
   }
-
   // Сохраняем пользователя в сессии (без пароля)
   req.session.user = {
     id: user.id,
@@ -105,7 +103,6 @@ app.post('/api/login', async (req, res) => {
     role: user.role,
     photo: user.photo
   };
-
   res.json({ 
     message: 'Вход выполнен успешно',
     user: req.session.user 
@@ -124,7 +121,7 @@ app.post('/api/register', upload.single('photo'), async (req, res) => {
   const newUser = {
     id: Date.now().toString(),
     login,
-    password: password, // Пароль без хэширования
+    password: password,
     name,
     role: 'user', // Новые пользователи всегда user
     photo: req.file ? req.file.filename : null
@@ -163,8 +160,7 @@ app.get('/api/current-user', (req, res) => {
   }
 });
 
-// ================== МАРШРУТЫ ПОЛЬЗОВАТЕЛЕЙ ==================
-
+// МАРШРУТЫ ПОЛЬЗОВАТЕЛЕЙ
 // Получить список всех пользователей (разные данные в зависимости от роли)
 app.get('/api/users', requireAuth, (req, res) => {
   const users = readUsers();
@@ -220,7 +216,7 @@ app.post('/api/users', requireAdmin, upload.single('photo'), async (req, res) =>
   const newUser = {
     id: Date.now().toString(),
     login,
-    password: password, // Без хэширования
+    password: password, 
     name,
     role: role,
     photo: req.file ? req.file.filename : null
@@ -263,7 +259,7 @@ app.put('/api/users/:id', requireAuth, upload.single('photo'), async (req, res) 
   users[userIndex].role = role;
 
   if (password) {
-    users[userIndex].password = password; // Без хэширования
+    users[userIndex].password = password;
   }
 
   if (req.file) {
