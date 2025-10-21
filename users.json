@@ -2,7 +2,7 @@
   {
     "id": "1",
     "login": "admin",
-    "password": "$2b$10$uiPOg7fbNiV5UmDFgtyQ5.gYxEyCSZXicaEf.4eqaFkB.shpwY2ca",
+    "password": "admin123",
     "name": "Главный Администратор",
     "photo": "1761063493983-1759059754459.jpeg",
     "role": "admin"
@@ -10,9 +10,17 @@
   {
     "id": "2",
     "login": "ivanov",
-    "password": "$2b$10$CwxK7B11TZ5NRqzImkVAneokSYMO42Id03rsfXx.M3y/1eIA4v69u",
+    "password": "user123",
     "name": "Иван Иванов",
     "photo": null,
     "role": "user"
+  },
+  {
+    "id": "1761065854359",
+    "login": "adminn",
+    "password": "123",
+    "name": "admin",
+    "role": "user",
+    "photo": null
   }
 ]
